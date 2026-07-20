@@ -1,0 +1,9 @@
+# Only needed for frameworks/ + examples/run_langgraph_agent.py and
+# run_smolagents_agent.py. The rest of the repo is intentionally
+# zero-dependency (stdlib only) -- see agent/fake_llm.py.
+#
+#   pip install -r requirements-frameworks.txt
+#
+langgraph>=1.2
+langchain-core>=1.4
+smolagents>=1.26
