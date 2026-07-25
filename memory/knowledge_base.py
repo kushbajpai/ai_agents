@@ -10,8 +10,9 @@ enough for a personal note store and needs no embedding call at all.
 """
 
 from __future__ import annotations
+import json
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 
 
@@ -61,3 +62,21 @@ class KnowledgeBase:
 
     def __len__(self) -> int:
         return len(self._notes)
+
+    # -- persistence: notes are only useful long-term if they outlive the
+    # process. This is the difference between a "personal knowledge system"
+    # and a scratch buffer that resets every run. --------------------------
+    def save(self, path: str) -> None:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump([asdict(n) for n in self._notes], f, indent=2)
+
+    @classmethod
+    def load(cls, path: str) -> "KnowledgeBase":
+        kb = cls()
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)
+        for row in rows:
+            kb._notes.append(Note(id=row["id"], text=row["text"],
+                                   tags=tuple(row["tags"]), created_at=row["created_at"]))
+        kb._next_id = max((n.id for n in kb._notes), default=0) + 1
+        return kb

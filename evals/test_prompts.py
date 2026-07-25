@@ -7,7 +7,7 @@ Run:  python -m evals.test_prompts
 
 from prompts.formulas import (
     role_task_format, few_shot, chain_of_thought, rag_answer_prompt,
-    critique_and_revise, notes_to_post,
+    critique_and_revise, notes_to_post, linkedin_profile_review_prompt,
 )
 
 
@@ -49,6 +49,16 @@ def test_critique_and_revise_includes_draft_and_rubric():
 def test_notes_to_post_includes_voice_examples():
     p = notes_to_post("shipped a new feature", ["past post one", "past post two"])
     assert "past post one" in p and "past post two" in p
+
+
+def test_linkedin_profile_review_prompt_lists_every_keyword():
+    p = linkedin_profile_review_prompt("Engineer", "I write code.", ["Python", "RAG"])
+    assert "Python" in p and "RAG" in p and "COVERED or MISSING" in p
+
+
+def test_linkedin_profile_review_prompt_includes_headline_and_summary():
+    p = linkedin_profile_review_prompt("My Headline", "My Summary", ["x"])
+    assert "My Headline" in p and "My Summary" in p
 
 
 if __name__ == "__main__":

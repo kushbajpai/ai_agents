@@ -3,6 +3,9 @@
 Run:  python -m evals.test_memory
 """
 
+import os
+import tempfile
+
 from agent.harness import Step
 from memory.knowledge_base import KnowledgeBase
 from memory.context_manager import ContextManager, summarize
@@ -54,6 +57,36 @@ def test_context_manager_no_summary_when_under_limit():
 
 def test_summarize_empty_is_empty_string():
     assert summarize([]) == ""
+
+
+def test_save_and_load_round_trips_notes():
+    kb = KnowledgeBase()
+    kb.add("first note", tags=("a", "b"))
+    kb.add("second note", tags=("c",))
+
+    path = os.path.join(tempfile.gettempdir(), "test_kb_round_trip.json")
+    try:
+        kb.save(path)
+        loaded = KnowledgeBase.load(path)
+        assert len(loaded) == 2
+        assert [n.text for n in loaded.search("first")] == ["first note"]
+        assert loaded.by_tag("c")[0].text == "second note"
+    finally:
+        os.remove(path)
+
+
+def test_load_continues_id_sequence_after_max_saved_id():
+    kb = KnowledgeBase()
+    kb.add("only note")  # id 1
+
+    path = os.path.join(tempfile.gettempdir(), "test_kb_id_sequence.json")
+    try:
+        kb.save(path)
+        loaded = KnowledgeBase.load(path)
+        new_note = loaded.add("appended after loading")
+        assert new_note.id == 2
+    finally:
+        os.remove(path)
 
 
 if __name__ == "__main__":

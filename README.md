@@ -20,17 +20,35 @@ python -m examples.run_smolagents_agent  # same task, rebuilt on smolagents
 python -m evals.test_frameworks          # same behavioral tests, both frameworks
 ```
 
-Lessons 5-7 (memory, RAG, interview drills) are also dependency-free:
+Lessons 5-7 (memory, RAG, interview drills) are also dependency-free. Each
+one has a **basic** example (the minimum working version) and an
+**advanced** one (what basic is missing) — run them in that order:
 
 ```bash
-python -m examples.run_knowledge_agent   # agent with long-term memory (save_note / search_notes)
-python -m examples.run_rag_agent         # naive vs advanced vs modular RAG, a RAG agent, a failure mode
-python -m examples.run_interview_drill   # gap-analysis drill over this repo's own lessons
+# Prompt engineering
+python -m examples.run_prompt_formulas          # basic:    every formula in isolation, no generation step
+python -m examples.run_prompt_formula_pipeline  # advanced: RAG + critique-and-revise, a coarse vs fine faithfulness check
 
-python -m evals.test_prompts             # prompt formula structure tests
-python -m evals.test_memory              # knowledge base + context manager tests
+# RAG (Lesson 6)
+python -m examples.run_rag_basic                # basic:    one doc, one query, naive_rag only
+python -m examples.run_rag_agent                # advanced: naive/advanced/modular pipelines, a RAG agent, a failure mode
+
+# Memory & context management (Lesson 5)
+python -m examples.run_knowledge_agent           # basic:    agent saves/searches notes mid-run, single session
+python -m examples.run_memory_persistence         # advanced: notes survive across sessions (save/load) + long-transcript summarization
+
+# Interview drills (Lesson 7)
+python -m examples.run_interview_drill           # basic:    fixed-length gap-analysis drill
+python -m examples.run_interview_adaptive         # advanced: difficulty adapts to each answer (a mini staircase CAT)
+
+# Career tools (prompt formulas applied to the reel's LinkedIn/branding topics)
+python -m examples.run_career_tools_basic         # basic:    ATS keyword-coverage profile review
+python -m examples.run_career_tools_advanced      # advanced: notes -> voice-matched post -> self-revised post
+
+python -m evals.test_prompts             # prompt formula tests, incl. the LinkedIn review formula
+python -m evals.test_memory              # knowledge base (incl. persistence) + context manager tests
 python -m evals.test_rag                 # embeddings, retriever, RAG pipeline tests
-python -m evals.test_interview           # question bank + drill grading tests
+python -m evals.test_interview           # question bank + drill grading + adaptive difficulty tests
 ```
 
 ## Layout
@@ -41,10 +59,10 @@ python -m evals.test_interview           # question bank + drill grading tests
 | `agent/fake_llm.py` | A scripted, deterministic model so the agent runs/tests with no API |
 | `tools/basic_tools.py` | Tools = function + schema; includes a *safe* calculator (no `eval`) |
 | `frameworks/` | The same agent rebuilt on LangGraph and smolagents, mapped back to `harness.py`'s 6 jobs |
-| `prompts/formulas.py` | Reusable prompt formulas (role/task, few-shot, chain-of-thought, grounded RAG QA, critique-and-revise) — each documents the failure mode it prevents |
-| `memory/` | Lesson 5: a Karpathy-style note store (`knowledge_base.py`) + context-window summarization (`context_manager.py`) |
-| `rag/` | Lesson 6: dependency-free embeddings, chunking + retrieval, and naive/advanced/modular RAG pipelines with a faithfulness check |
-| `interview/` | Lesson 7: a question bank on this repo's own lessons + gap-analysis drill picker and rubric grader |
+| `prompts/formulas.py` | Reusable prompt formulas (role/task, few-shot, chain-of-thought, grounded RAG QA, critique-and-revise, notes-to-post, LinkedIn review) — each documents the failure mode it prevents |
+| `memory/` | Lesson 5: a Karpathy-style note store with disk persistence (`knowledge_base.py`) + context-window summarization (`context_manager.py`) |
+| `rag/` | Lesson 6: dependency-free embeddings, chunking + relevance-thresholded retrieval, and naive/advanced/modular RAG pipelines with a faithfulness check |
+| `interview/` | Lesson 7: a question bank on this repo's own lessons + a fixed gap-analysis picker and an adaptive difficulty staircase, with a rubric grader |
 | `examples/` | Runnable end-to-end agents |
 | `evals/` | Tests + agent/RAG/prompt evaluation |
 

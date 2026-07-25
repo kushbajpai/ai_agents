@@ -23,11 +23,13 @@ from rag.retriever import Retriever, Chunk
 from prompts.formulas import rag_answer_prompt
 
 
-def _words(text: str) -> set[str]:
-    """Punctuation-insensitive tokenizer shared by rerank and is_grounded --
-    a plain str.split() would treat 'jobs:' and 'jobs' as different tokens
-    and undercount real overlap."""
+def words(text: str) -> set[str]:
+    """Punctuation-insensitive tokenizer shared by rerank, is_grounded, and
+    callers doing finer-grained faithfulness analysis -- a plain
+    str.split() would treat 'jobs:' and 'jobs' as different tokens and
+    undercount real overlap."""
     return set(re.findall(r"[a-z0-9]+", text.lower()))
+
 
 Generate = Callable[[str], str]
 
@@ -59,10 +61,10 @@ def rewrite_query(query: str) -> str:
 def rerank(query: str, chunks: list[Chunk], top_k: int) -> list[Chunk]:
     """Toy re-ranker: keyword overlap on top of the embedding pass, a cheap
     proxy for a cross-encoder reranker in production."""
-    terms = _words(query)
+    terms = words(query)
 
     def score(c: Chunk) -> int:
-        return len(terms & _words(c.text))
+        return len(terms & words(c.text))
 
     return sorted(chunks, key=score, reverse=True)[:top_k]
 
@@ -122,7 +124,7 @@ def is_grounded(answer: str, chunks: list[Chunk]) -> bool:
     behind a confident-sounding answer."""
     if not chunks:
         return False
-    answer_terms = _words(answer)
-    context_terms = _words(" ".join(c.text for c in chunks))
+    answer_terms = words(answer)
+    context_terms = words(" ".join(c.text for c in chunks))
     overlap = answer_terms & context_terms
     return len(overlap) >= 3

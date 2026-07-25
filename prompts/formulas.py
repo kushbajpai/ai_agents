@@ -83,3 +83,21 @@ def notes_to_post(notes: str, voice_examples: list[str], platform: str = "Linked
         f"them, just the tone and structure):\n\n{examples}\n\n"
         f"Output only the new {platform} post."
     )
+
+
+def linkedin_profile_review_prompt(headline: str, summary: str, target_keywords: list[str]) -> str:
+    """Use for: reviewing a LinkedIn profile for ATS/recruiter-search
+    keyword coverage before publishing, instead of guessing which of your
+    own keywords actually match what a recruiter's search filter looks for.
+    Structured as an explicit per-keyword checklist rather than free-form
+    feedback, so the coverage gaps are a list you can act on, not a
+    paragraph you have to parse."""
+    keywords = ", ".join(target_keywords)
+    return (
+        "You are an ATS-aware LinkedIn profile reviewer.\n\n"
+        f"Headline: {headline}\n\nSummary: {summary}\n\n"
+        f"Target keywords to check for coverage: {keywords}\n\n"
+        "For each target keyword, say COVERED or MISSING with a one-line "
+        "reason. Then give one concrete rewrite suggestion for the headline "
+        "and one for the summary."
+    )

@@ -4,7 +4,7 @@ Run:  python -m evals.test_interview
 """
 
 from interview.question_bank import BANK, by_topic
-from interview.drill import pick_drill, grade
+from interview.drill import pick_drill, grade, next_difficulty, next_question
 
 
 def test_question_bank_ids_are_unique():
@@ -51,6 +51,43 @@ def test_grade_scores_zero_for_empty_answer():
     q = by_topic("evals")[0]
     result = grade(q, "")
     assert result.score == 0.0
+
+
+def test_next_difficulty_steps_up_on_correct():
+    assert next_difficulty("easy", correct=True) == "medium"
+    assert next_difficulty("medium", correct=True) == "hard"
+
+
+def test_next_difficulty_steps_down_on_incorrect():
+    assert next_difficulty("hard", correct=False) == "medium"
+    assert next_difficulty("medium", correct=False) == "easy"
+
+
+def test_next_difficulty_clamps_at_the_ends():
+    assert next_difficulty("hard", correct=True) == "hard"
+    assert next_difficulty("easy", correct=False) == "easy"
+
+
+def test_next_question_picks_unseen_question_at_exact_difficulty():
+    q = next_question("rag", "medium", asked_ids=set())
+    assert q is not None and q.topic == "rag" and q.difficulty == "medium"
+
+
+def test_next_question_falls_back_when_no_exact_difficulty_left():
+    # "memory" only has one question, at "medium" difficulty.
+    q = next_question("memory", "hard", asked_ids=set())
+    assert q is not None and q.topic == "memory"
+
+
+def test_next_question_excludes_already_asked():
+    first = next_question("rag", "easy", asked_ids=set())
+    second = next_question("rag", "easy", asked_ids={first.id})
+    assert second is None or second.id != first.id
+
+
+def test_next_question_returns_none_when_topic_exhausted():
+    all_rag_ids = {q.id for q in by_topic("rag")}
+    assert next_question("rag", "easy", asked_ids=all_rag_ids) is None
 
 
 if __name__ == "__main__":
