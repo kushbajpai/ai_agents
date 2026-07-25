@@ -20,6 +20,19 @@ python -m examples.run_smolagents_agent  # same task, rebuilt on smolagents
 python -m evals.test_frameworks          # same behavioral tests, both frameworks
 ```
 
+Lessons 5-7 (memory, RAG, interview drills) are also dependency-free:
+
+```bash
+python -m examples.run_knowledge_agent   # agent with long-term memory (save_note / search_notes)
+python -m examples.run_rag_agent         # naive vs advanced vs modular RAG, a RAG agent, a failure mode
+python -m examples.run_interview_drill   # gap-analysis drill over this repo's own lessons
+
+python -m evals.test_prompts             # prompt formula structure tests
+python -m evals.test_memory              # knowledge base + context manager tests
+python -m evals.test_rag                 # embeddings, retriever, RAG pipeline tests
+python -m evals.test_interview           # question bank + drill grading tests
+```
+
 ## Layout
 
 | Path | What it teaches |
@@ -28,8 +41,12 @@ python -m evals.test_frameworks          # same behavioral tests, both framework
 | `agent/fake_llm.py` | A scripted, deterministic model so the agent runs/tests with no API |
 | `tools/basic_tools.py` | Tools = function + schema; includes a *safe* calculator (no `eval`) |
 | `frameworks/` | The same agent rebuilt on LangGraph and smolagents, mapped back to `harness.py`'s 6 jobs |
+| `prompts/formulas.py` | Reusable prompt formulas (role/task, few-shot, chain-of-thought, grounded RAG QA, critique-and-revise) — each documents the failure mode it prevents |
+| `memory/` | Lesson 5: a Karpathy-style note store (`knowledge_base.py`) + context-window summarization (`context_manager.py`) |
+| `rag/` | Lesson 6: dependency-free embeddings, chunking + retrieval, and naive/advanced/modular RAG pipelines with a faithfulness check |
+| `interview/` | Lesson 7: a question bank on this repo's own lessons + gap-analysis drill picker and rubric grader |
 | `examples/` | Runnable end-to-end agents |
-| `evals/` | Tests + (soon) real agent evaluation |
+| `evals/` | Tests + agent/RAG/prompt evaluation |
 
 ## The 6 jobs of a harness (see `harness.py`)
 1. Prompt construction  2. The loop  3. Parsing
@@ -40,9 +57,10 @@ python -m evals.test_frameworks          # same behavioral tests, both framework
 - [x] Lesson 2 — The harness (this repo's core)
 - [x] Lesson 3 — Agent evals (`evals/`: outcome vs trajectory, efficiency, LLM-as-judge)
 - [x] Lesson 4 — Frameworks: LangGraph & smolagents (map back to `harness.py`)
-- [ ] Lesson 5 — Memory & context management at scale
-- [ ] Lesson 6 — Multi-agent, RAG agents, failure modes
-- [ ] Lesson 7 — Interview drills
+- [x] Lesson 5 — Memory & context management at scale (`memory/`)
+- [x] Lesson 6 — RAG agents, failure modes (`rag/`, `tools/rag_tools.py`)
+- [x] Lesson 7 — Interview drills (`interview/`)
+- [ ] Lesson 8 — Multi-agent systems
 
 ## Key principles baked into the code
 - **Native tool-calling > hand-parsing JSON** — move parsing to the provider.
