@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    # The core lessons are dependency-free, so no install step is needed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Harness, prompts, memory, RAG and interview tests
+        run: |
+          python -m evals.test_harness
+          python -m evals.test_prompts
+          python -m evals.test_memory
+          python -m evals.test_rag
+          python -m evals.test_interview
+      - name: Agent eval (outcome + trajectory + judge)
+        run: python -m evals.run_eval
