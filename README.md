@@ -1,5 +1,7 @@
 # ai_agents — building agents from scratch to advanced
 
+![tests](https://github.com/kushbajpai/ai_agents/actions/workflows/tests.yml/badge.svg) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![No API key needed](https://img.shields.io/badge/API%20key-not%20needed-brightgreen) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
+
 A learning repo that mirrors a from-scratch → advanced agents curriculum.
 Every abstraction here is deliberately hand-built so you understand what
 LangGraph / smolagents / CrewAI do under the hood.
@@ -52,6 +54,18 @@ python -m evals.test_interview           # question bank + drill grading tests
 1. Prompt construction  2. The loop  3. Parsing
 4. Tool execution  5. Context management  6. Control (stop conditions)
 
+```mermaid
+flowchart LR
+  T[Task] --> P["1 · Build prompt<br/>system + tools + history"]
+  P --> M["2 · Call model<br/>(bounded by max_steps)"]
+  M --> X["3 · Parse action"]
+  X -- final --> A[Answer]
+  X -- tool_use --> E["4 · Run tool"]
+  E --> C["5 · Append observation<br/>to history"]
+  C --> M
+  M -. "6 · max_steps reached" .-> S[Stop]
+```
+
 ## Syllabus / roadmap
 - [x] Lesson 1 — What an agent is (Think → Act → Observe)
 - [x] Lesson 2 — The harness (this repo's core)
@@ -68,3 +82,11 @@ python -m evals.test_interview           # question bank + drill grading tests
 - **Always bound the loop** — `max_steps` prevents infinite/expensive runs.
 - **Feed errors back to the model** — let it recover instead of crashing.
 - **Trace everything** — you cannot evaluate what you cannot observe.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+Built by [Kushagra Bajpai](https://kushagrabajpai.lovable.app/) · [GitHub](https://github.com/kushbajpai) · [LinkedIn](https://www.linkedin.com/in/kushbajpai/)
