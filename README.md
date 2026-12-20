@@ -31,6 +31,9 @@ python -m evals.test_prompts             # prompt formula structure tests
 python -m evals.test_memory              # knowledge base + context manager tests
 python -m evals.test_rag                 # embeddings, retriever, RAG pipeline tests
 python -m evals.test_interview           # question bank + drill grading tests
+
+python -m examples.run_multi_agent       # Lesson 8: supervisor + workers, pipeline, writer/critic
+python -m evals.test_multi_agent         # multi-agent pattern tests
 ```
 
 ## Layout
@@ -45,6 +48,7 @@ python -m evals.test_interview           # question bank + drill grading tests
 | `memory/` | Lesson 5: a Karpathy-style note store (`knowledge_base.py`) + context-window summarization (`context_manager.py`) |
 | `rag/` | Lesson 6: dependency-free embeddings, chunking + retrieval, and naive/advanced/modular RAG pipelines with a faithfulness check |
 | `interview/` | Lesson 7: a question bank on this repo's own lessons + gap-analysis drill picker and rubric grader |
+| `multi_agent/` | Lesson 8: orchestrator-worker (agents as tools), pipeline handoff, bounded writer/critic loop |
 | `examples/` | Runnable end-to-end agents |
 | `evals/` | Tests + agent/RAG/prompt evaluation |
 
@@ -60,7 +64,7 @@ python -m evals.test_interview           # question bank + drill grading tests
 - [x] Lesson 5 — Memory & context management at scale (`memory/`)
 - [x] Lesson 6 — RAG agents, failure modes (`rag/`, `tools/rag_tools.py`)
 - [x] Lesson 7 — Interview drills (`interview/`)
-- [ ] Lesson 8 — Multi-agent systems
+- [x] Lesson 8 — Multi-agent systems (`multi_agent/`)
 
 ## Key principles baked into the code
 - **Native tool-calling > hand-parsing JSON** — move parsing to the provider.
